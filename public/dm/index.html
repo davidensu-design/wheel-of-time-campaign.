@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Director | The Wheel of Time</title>
+
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="shell.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(184,151,90,.08), transparent 55%),
+        var(--bg);
+    }
+
+    .welcome { margin-bottom: 2rem; }
+
+    .welcome h3 {
+      font-size: 1.65rem;
+      line-height: 1.3;
+      letter-spacing: .025em;
+      font-weight: 500;
+      margin-bottom: .5rem;
+    }
+
+    .welcome p { color: var(--muted); margin: 0; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .content-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .empty-state {
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--muted);
+      padding: 2rem;
+    }
+
+    .empty-state .symbol {
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-bottom: .8rem;
+    }
+
+    .empty-state h4 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      margin: 0 0 .5rem;
+      color: var(--parch);
+    }
+
+    .empty-state p { margin: 0; max-width: 360px; line-height: 1.6; }
+
+    .activity-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .6rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: .88rem;
+    }
+
+    .activity-item:last-child { border-bottom: 0; }
+    .activity-item .when { color: var(--muted); font-size: .76rem; white-space: nowrap; }
+
+    .session-link-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .55rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: .9rem;
+      align-items: center;
+    }
+
+    .session-link-row:last-child { border-bottom: 0; }
+
+    @media (max-width: 900px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="dm-layout" id="dmLayout">
+    <main class="main">
+      <header class="topbar">
+        <h2>Campaign Overview</h2>
+        <a href="../index.html" class="btn btn-ghost">&larr; Exit</a>
+      </header>
+
+      <section class="welcome">
+        <h3>Welcome, Director</h3>
+        <p>Your chronicle of the Dragon Reborn begins here.</p>
+      </section>
+
+      <section class="stats" id="stats">
+        <div class="stat-card"><div class="stat-label">Loading&hellip;</div><div class="stat-value">&mdash;</div></div>
+        <div class="stat-card"><div class="stat-label">Loading&hellip;</div><div class="stat-value">&mdash;</div></div>
+        <div class="stat-card"><div class="stat-label">Loading&hellip;</div><div class="stat-value">&mdash;</div></div>
+        <div class="stat-card"><div class="stat-label">Loading&hellip;</div><div class="stat-value">&mdash;</div></div>
+      </section>
+
+      <section>
+        <div class="section-heading"><h3>Recent Activity</h3></div>
+        <div class="content-card" id="activityCard">
+          <div class="empty-state"><div class="spinner" aria-label="Loading"></div></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-heading"><h3>Latest Sessions</h3></div>
+        <div class="content-card" id="sessionsCard">
+          <div class="empty-state"><div class="spinner" aria-label="Loading"></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

@@ -1,1 +1,103 @@
-<!doctype html><title>x</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Wheel of Time | Campaign</title>
+
+  <link rel="stylesheet" href="theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .landing {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at center, rgba(184,151,90,.09), transparent 65%),
+        var(--bg);
+    }
+
+    .landing-symbol {
+      color: var(--gold);
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .landing h1 {
+      font-size: clamp(2rem, 6vw, 4rem);
+      margin-bottom: .5rem;
+    }
+
+    .subtitle {
+      font-family: var(--font-serif);
+      color: var(--gold-2);
+      font-size: 1.25rem;
+      font-style: italic;
+      margin-bottom: 2.5rem;
+    }
+
+    .landing-description {
+      max-width: 520px;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .entry-options {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .entry-options .btn {
+      min-width: 190px;
+      padding: .85rem 1.3rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.2rem;
+      color: var(--muted);
+      font-size: .75rem;
+      border-top: 1px solid var(--line);
+    }
+  </style>
+</head>
+
+<body>
+  <main class="landing">
+    <div class="landing-symbol">&#10022;</div>
+
+    <h1>The Wheel of Time</h1>
+
+    <p class="subtitle">Prophecies of the Dragon</p>
+
+    <p class="landing-description">
+      A chronicle of our journey through the world of the Wheel.
+      Discover the characters, places, events and stories that shape our campaign.
+    </p>
+
+    <div class="entry-options">
+      <a class="btn btn-gold" href="dm/index.html">Director</a>
+      <a class="btn" href="portal.html">Player Portal</a>
+    </div>
+  </main>
+
+  <footer>
+    The Wheel of Time &middot; Prophecies of the Dragon
+  </footer>
+</body>
+</html>
