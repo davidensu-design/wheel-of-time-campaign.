@@ -1,0 +1,27 @@
+{
+  "name": "wheel-of-time-campaign",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Campaign website for a Wheel of Time: Prophecies of the Dragon tabletop campaign — private Dungeon Master dashboard and player-facing chronicle.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "netlify dev --port 8889",
+    "db:generate": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "@netlify/database": "^2.0.4",
+    "@netlify/identity": "^2.0.1",
+    "@netlify/server": "^0.1.6",
+    "drizzle-orm": "^1.0.0-beta.22",
+    "hono": "^4.13.23"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "drizzle-kit": "^1.0.0-beta.22",
+    "typescript": "^7.0.2"
+  }
+}
