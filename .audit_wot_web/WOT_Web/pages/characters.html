@@ -1,0 +1,937 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Characters & NPCs | The Wheel of Time</title>
+
+  <link rel="stylesheet" href="../css/theme.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(184,151,90,.08), transparent 55%),
+        var(--bg);
+    }
+
+    .page {
+      max-width: 1500px;
+      margin: auto;
+      padding: 2rem 3rem 4rem;
+    }
+
+    /* Header */
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 3rem;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      color: var(--parch);
+      font-size: .95rem;
+      letter-spacing: .08em;
+    }
+
+    .brand span {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: .9rem;
+      color: var(--gold);
+      font-style: italic;
+      margin-top: .2rem;
+    }
+
+    /* Page introduction */
+
+    .page-intro {
+      text-align: center;
+      margin: 0 auto 2.8rem;
+      max-width: 700px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      font-size: .7rem;
+      letter-spacing: .2em;
+      margin-bottom: .8rem;
+    }
+
+    .page-intro h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500;
+      letter-spacing: .035em;
+      line-height: 1.25;
+      color: var(--parch);
+    }
+
+    .page-intro p {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin-top: .8rem;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .8rem;
+      color: var(--gold-dim);
+      margin-top: 1.3rem;
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      height: 1px;
+      width: 65px;
+      background: var(--line-2);
+    }
+
+    /* Toolbar */
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .filters,
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      flex-wrap: wrap;
+    }
+
+    .filter {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: .55rem .9rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font: 500 .78rem var(--font-ui);
+    }
+
+    .filter:hover,
+    .filter.active {
+      color: var(--gold-2);
+      border-color: var(--gold-dim);
+      background: rgba(184,151,90,.1);
+    }
+
+    .search {
+      width: 230px;
+    }
+
+    /* Character gallery */
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    .character-card {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      grid-template-rows: minmax(150px, auto) auto;
+      align-items: stretch;
+
+      background: linear-gradient(145deg, #24211c, #191714);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color .2s, transform .2s;
+    }
+
+    .character-card:hover {
+      border-color: var(--gold-dim);
+      transform: translateY(-2px);
+    }
+
+    .character-card.expanded {
+      grid-column: 1 / -1;
+      border-color: var(--gold);
+      transform: none;
+      cursor: default;
+    }
+
+    /* Portrait */
+
+    .character-card > .portrait {
+      position: relative;
+      grid-column: 1;
+      grid-row: 1;
+
+      width: 100%;
+      height: 100%;
+      min-height: 150px;
+      aspect-ratio: auto;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+
+      background:
+        radial-gradient(ellipse at center, rgba(184,151,90,.2), transparent 70%),
+        #211d18;
+
+      background-position: center;
+      background-repeat: no-repeat;
+      border-right: 1px solid var(--line);
+    }
+
+    .portrait::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(214,187,133,.35);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .portrait-symbol {
+      color: var(--gold-2);
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      text-shadow: 0 2px 12px #000;
+    }
+
+    /* Card information */
+
+    .character-card > .card-info {
+      grid-column: 2;
+      grid-row: 1;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      padding: 1.4rem;
+      min-width: 0;
+    }
+
+    .card-type {
+      color: var(--gold);
+      font-size: .65rem;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      margin-bottom: .45rem;
+    }
+
+    .card-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--parch);
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .card-subtitle {
+      color: var(--muted);
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      margin-top: .3rem;
+    }
+
+    .character-card > .card-bottom {
+      grid-column: 1 / -1;
+      grid-row: 2;
+
+      display: flex;
+      justify-content: space-between;
+      gap: .5rem;
+      padding: .7rem 1.2rem;
+
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .72rem;
+    }
+
+    .expand-label {
+      color: var(--gold-2);
+    }
+
+    /* Expanded profile - parchment */
+
+    .character-card.expanded > .profile {
+      grid-column: 1 / -1;
+      grid-row: 3;
+    }
+
+    .profile {
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(255,255,255,.25), transparent 45%),
+        radial-gradient(ellipse at 90% 90%, rgba(139,101,53,.10), transparent 50%),
+        linear-gradient(135deg, #e0cfaa, #d5c198 55%, #dfcda5);
+
+      color: #382b1b;
+      border-top: 2px solid #9c8053;
+      padding: 2rem;
+      cursor: default;
+    }
+
+    .profile-layout {
+      display: block;
+      width: 100%;
+      background: transparent;
+    }
+
+    .profile-content {
+      width: 100%;
+      min-width: 0;
+      background: transparent;
+    }
+
+    /* Profile heading */
+
+    .profile-top {
+      background: transparent;
+      color: #382b1b;
+      border-bottom: 1px solid #a68b60;
+      padding: .5rem 0 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .profile-top h2 {
+      font-family: Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      color: #382817;
+      margin: 0;
+    }
+
+    .profile-subtitle {
+      color: #725b3c;
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      margin-top: .35rem;
+    }
+
+    .profile-type {
+      display: inline-block;
+      margin-top: .7rem;
+      padding: .3rem .6rem;
+      border: 1px solid #a68b60;
+      border-radius: 3px;
+      color: #76552d;
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    /* Profile sections */
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+      background: transparent;
+    }
+
+    .profile-section {
+      background: rgba(247, 235, 208, .58);
+      border: 1px solid #b49b70;
+      border-radius: 3px;
+      padding: 1.3rem;
+      color: #302719;
+      box-shadow: 0 2px 5px rgba(65,43,19,.12);
+    }
+
+    .profile-section h3 {
+      font-family: Georgia, serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #654624;
+      border-bottom: 1px solid #c2a77a;
+      padding-bottom: .6rem;
+      margin: 0 0 .8rem;
+    }
+
+    .profile-section p {
+      color: #382f22;
+      font-family: Georgia, serif;
+      font-size: .95rem;
+      line-height: 1.7;
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    /* Empty state */
+
+    .empty-state {
+      grid-column: 1 / -1;
+      min-height: 390px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+
+      background:
+        radial-gradient(ellipse at center, rgba(184,151,90,.09), transparent 65%),
+        linear-gradient(145deg, #1d1a16, #151311);
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 3rem 1.5rem;
+    }
+
+    .empty-symbol {
+      width: 90px;
+      height: 90px;
+      border: 1px solid var(--gold-dim);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-2);
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .empty-state h2 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--parch);
+      margin-bottom: .6rem;
+    }
+
+    .empty-state p {
+      max-width: 420px;
+      color: var(--muted);
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin: 0 0 1.5rem;
+    }
+
+    /* Creation modal */
+
+    .modal-back {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5,4,3,.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-back.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 1px solid var(--gold-dim);
+      border-radius: 9px;
+      padding: 1.6rem;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.4rem;
+    }
+
+    .modal-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--parch);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .form-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: .6rem;
+      margin-top: 1.5rem;
+    }
+
+    .hint {
+      display: block;
+      color: var(--muted);
+      font-size: .75rem;
+      margin-top: .35rem;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 950px) {
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .page {
+        padding: 1.5rem;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .page {
+        padding: 1rem;
+      }
+
+      .toolbar-right {
+        width: 100%;
+      }
+
+      .search {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .character-card,
+      .character-card.expanded {
+        grid-template-columns: 110px minmax(0, 1fr);
+      }
+
+      .character-card > .portrait {
+        min-height: 135px;
+      }
+
+      .character-card > .card-info {
+        padding: 1rem;
+      }
+
+      .profile {
+        padding: 1.2rem;
+      }
+
+      .profile-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid .full {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <header class="topbar">
+      <div class="brand">
+        THE WHEEL OF TIME
+        <span>Director's Chronicle</span>
+      </div>
+      <a href="../dm.html" class="btn btn-ghost">← Overview</a>
+    </header>
+
+    <section class="page-intro">
+      <div class="eyebrow">The Campaign Archive</div>
+      <h1>Characters & NPCs</h1>
+      <p>Every soul has a story. Every story has its secrets.</p>
+      <div class="ornament">✧</div>
+    </section>
+
+    <section class="toolbar">
+      <div class="filters">
+        <button class="filter active" data-filter="all">All Characters</button>
+        <button class="filter" data-filter="PC">Player Characters</button>
+        <button class="filter" data-filter="NPC">NPCs</button>
+      </div>
+
+      <div class="toolbar-right">
+        <input type="search" class="input search" id="search"
+          placeholder="Search the archive...">
+        <button type="button" class="btn btn-gold" id="createBtn">+ Create</button>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-symbol">✧</div>
+        <h2>The pages are yet unwritten</h2>
+        <p>
+          Heroes, allies, enemies and strangers.
+          Their stories will shape the fate of this world.
+          Begin by adding the first character to your archive.
+        </p>
+        <button type="button" class="btn btn-gold" id="emptyCreateBtn">
+          + Add the first character
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Character creation modal -->
+
+  <div class="modal-back" id="modalBack">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>New Character</h2>
+        <button type="button" class="btn btn-ghost btn-icon" id="closeModal">✕</button>
+      </div>
+
+      <form id="characterForm">
+        <div class="form-grid">
+
+          <div class="field full">
+            <label for="name">Character name *</label>
+            <input class="input" id="name" required
+              placeholder="Enter character name">
+          </div>
+
+          <div class="field full">
+            <label for="portrait">Character portrait</label>
+            <input class="input" id="portrait" type="file" accept="image/*">
+            <span class="hint">Choose an image from your computer.</span>
+          </div>
+
+          <div class="field">
+            <label for="type">Character type</label>
+            <select class="select" id="type">
+              <option value="PC">Player Character</option>
+              <option value="NPC">Non-Player Character</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="subtitle">Title or role</label>
+            <input class="input" id="subtitle" placeholder="e.g. Aes Sedai">
+          </div>
+
+          <div class="field full">
+            <label for="description">Description</label>
+            <textarea class="textarea" id="description"
+              placeholder="Who is this character?"></textarea>
+          </div>
+
+          <div class="field full">
+            <label for="appearance">Appearance</label>
+            <textarea class="textarea" id="appearance"
+              placeholder="Physical appearance..."></textarea>
+          </div>
+
+          <div class="field full">
+            <label for="personality">Personality</label>
+            <textarea class="textarea" id="personality"
+              placeholder="Personality and behaviour..."></textarea>
+          </div>
+
+          <div class="field full">
+            <label for="history">History</label>
+            <textarea class="textarea" id="history"
+              placeholder="Background and story..."></textarea>
+          </div>
+
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-gold">Create Character</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const gallery = document.getElementById("gallery");
+    const emptyState = document.getElementById("emptyState");
+    const modalBack = document.getElementById("modalBack");
+    const characterForm = document.getElementById("characterForm");
+    const search = document.getElementById("search");
+
+    let characters = [];
+    let activeFilter = "all";
+    let expandedId = null;
+
+    function openModal() {
+      modalBack.classList.add("open");
+      document.getElementById("name").focus();
+    }
+
+    function closeModal() {
+      modalBack.classList.remove("open");
+      characterForm.reset();
+    }
+
+    document.getElementById("createBtn").addEventListener("click", openModal);
+    document.getElementById("emptyCreateBtn").addEventListener("click", openModal);
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    document.getElementById("cancelBtn").addEventListener("click", closeModal);
+
+    modalBack.addEventListener("click", event => {
+      if (event.target === modalBack) closeModal();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeModal();
+    });
+
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter").forEach(item =>
+          item.classList.remove("active")
+        );
+
+        button.classList.add("active");
+        activeFilter = button.dataset.filter;
+        renderCharacters();
+      });
+    });
+
+    search.addEventListener("input", renderCharacters);
+
+    characterForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+
+      if (!name) {
+        document.getElementById("name").focus();
+        return;
+      }
+
+      const file = document.getElementById("portrait").files[0];
+
+      function saveCharacter(portraitData) {
+        const character = {
+          id: Date.now(),
+          name: name,
+          type: document.getElementById("type").value,
+          subtitle: document.getElementById("subtitle").value.trim(),
+          description: document.getElementById("description").value.trim(),
+          appearance: document.getElementById("appearance").value.trim(),
+          personality: document.getElementById("personality").value.trim(),
+          history: document.getElementById("history").value.trim(),
+          portrait: portraitData
+        };
+
+        characters.push(character);
+        expandedId = character.id;
+
+        closeModal();
+        renderCharacters();
+      }
+
+      if (file) {
+        if (!file.type.startsWith("image/")) {
+          alert("Please select a valid image.");
+          return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = () => saveCharacter(reader.result);
+        reader.onerror = () => alert("The image could not be loaded.");
+
+        reader.readAsDataURL(file);
+      } else {
+        saveCharacter("");
+      }
+    });
+
+    function escapeHTML(value) {
+      return String(value || "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+    }
+
+    function renderCharacters() {
+      const query = search.value.toLowerCase().trim();
+
+      const filtered = characters.filter(character => {
+        const matchesType =
+          activeFilter === "all" || character.type === activeFilter;
+
+        const matchesSearch = (
+          character.name + " " + character.subtitle
+        ).toLowerCase().includes(query);
+
+        return matchesType && matchesSearch;
+      });
+
+      gallery.innerHTML = "";
+
+      if (filtered.length === 0) {
+        if (characters.length === 0) {
+          gallery.appendChild(emptyState);
+        } else {
+          const message = document.createElement("div");
+          message.className = "empty-state";
+          message.innerHTML = `
+            <div class="empty-symbol">⌕</div>
+            <h2>No entries found</h2>
+            <p>There are no characters matching this search or filter.</p>
+          `;
+          gallery.appendChild(message);
+        }
+        return;
+      }
+
+      filtered.forEach(character => {
+        const card = document.createElement("article");
+
+        card.className = "character-card" +
+          (expandedId === character.id ? " expanded" : "");
+
+        const initial = escapeHTML(character.name.charAt(0).toUpperCase());
+
+        card.innerHTML = `
+          <div class="portrait">
+            ${character.portrait ? "" :
+              `<div class="portrait-symbol">${initial}</div>`}
+          </div>
+
+          <div class="card-info">
+            <div class="card-type">
+              ${character.type === "PC" ? "Player Character" : "Non-Player Character"}
+            </div>
+            <div class="card-name">${escapeHTML(character.name)}</div>
+            <div class="card-subtitle">
+              ${escapeHTML(character.subtitle || "No title recorded")}
+            </div>
+          </div>
+
+          <div class="card-bottom">
+            <span>Campaign Archive</span>
+            <span class="expand-label">
+              ${expandedId === character.id ? "Close profile ↑" : "Explore profile ↓"}
+            </span>
+          </div>
+        `;
+
+        /* Adapt the portrait to its original proportions */
+
+        if (character.portrait) {
+          const portrait = card.querySelector(".portrait");
+          const img = new Image();
+
+          img.onload = function () {
+            const ratio = img.naturalWidth / img.naturalHeight;
+
+            portrait.style.aspectRatio = `${ratio} / 1`;
+            portrait.style.backgroundImage = `url("${character.portrait}")`;
+            portrait.style.backgroundSize = "100% 100%";
+            portrait.style.backgroundPosition = "center";
+            portrait.style.backgroundRepeat = "no-repeat";
+          };
+
+          img.src = character.portrait;
+        }
+
+        card.addEventListener("click", () => {
+          expandedId = expandedId === character.id ? null : character.id;
+          renderCharacters();
+        });
+
+        /* Expanded character profile */
+
+        if (expandedId === character.id) {
+          const profile = document.createElement("div");
+          profile.className = "profile";
+
+          profile.innerHTML = `
+            <div class="profile-layout">
+              <div class="profile-content">
+
+                <div class="profile-top">
+                  <h2>${escapeHTML(character.name)}</h2>
+
+                  <div class="profile-subtitle">
+                    ${escapeHTML(character.subtitle || "Character profile")}
+                  </div>
+
+                  <span class="profile-type">
+                    ${character.type === "PC" ? "Player Character" : "NPC"}
+                  </span>
+                </div>
+
+                <div class="profile-grid">
+
+                  <section class="profile-section">
+                    <h3>Description</h3>
+                    <p>${escapeHTML(character.description || "No description recorded yet.")}</p>
+                  </section>
+
+                  <section class="profile-section">
+                    <h3>Appearance</h3>
+                    <p>${escapeHTML(character.appearance || "No appearance recorded yet.")}</p>
+                  </section>
+
+                  <section class="profile-section">
+                    <h3>Personality</h3>
+                    <p>${escapeHTML(character.personality || "No personality recorded yet.")}</p>
+                  </section>
+
+                  <section class="profile-section">
+                    <h3>History</h3>
+                    <p>${escapeHTML(character.history || "No history recorded yet.")}</p>
+                  </section>
+
+                </div>
+              </div>
+            </div>
+          `;
+
+          profile.addEventListener("click", event => event.stopPropagation());
+          card.appendChild(profile);
+        }
+
+        gallery.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>

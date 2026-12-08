@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Director | The Wheel of Time</title>
+
+  <link rel="stylesheet" href="css/theme.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    .layout {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: var(--bg-2);
+      border-right: 1px solid var(--line);
+      padding: 1.5rem 1rem;
+    }
+
+    .brand {
+      padding: .5rem .75rem 1.8rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 1.5rem;
+    }
+
+    .brand h1 {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  letter-spacing: .035em;
+  font-weight: 500;
+    }
+
+    .brand p {
+      color: var(--gold);
+      font-family: var(--font-serif);
+      font-style: italic;
+      margin: .35rem 0 0;
+    }
+
+    .nav-label {
+      color: var(--muted);
+      font-size: .68rem;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      padding: 0 .75rem;
+      margin: 1.5rem 0 .5rem;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: .7rem .75rem;
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: .9rem;
+      margin-bottom: .2rem;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background: var(--panel-2);
+      color: var(--gold-2);
+      text-decoration: none;
+    }
+
+    .main {
+      min-width: 0;
+      padding: 2rem;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 2rem;
+    }
+
+   .topbar h2 {
+  font-size: 1.35rem;
+  line-height: 1.4;
+  letter-spacing: .04em;
+  font-weight: 500;
+    }
+
+    .welcome {
+      margin-bottom: 2rem;
+    }
+
+    .welcome h3 {
+  font-size: 1.65rem;
+  line-height: 1.3;
+  letter-spacing: .025em;
+  font-weight: 500;
+  margin-bottom: .5rem;
+    }
+
+    .welcome p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 1.2rem;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      color: var(--gold-2);
+      font-size: 2rem;
+      margin-top: .5rem;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+   .section-heading h3 {
+  font-size: 1.1rem;
+  letter-spacing: .035em;
+  font-weight: 500;
+    }
+
+    .content-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .empty-state {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--muted);
+  padding: 2rem;
+}
+
+.empty-state .symbol {
+  font-size: 2.2rem;
+  color: var(--gold);
+  margin-bottom: .8rem;
+}
+
+.empty-state h4 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  margin: 0 0 .5rem;
+}
+
+.empty-state p {
+  margin: 0;
+  max-width: 360px;
+  line-height: 1.6;
+}
+
+    @media (max-width: 900px) {
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 650px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .main {
+        padding: 1.2rem;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>The Wheel of Time</h1>
+        <p>Director's Chronicle</p>
+      </div>
+
+      <nav>
+        <div class="nav-label">Campaign</div>
+        <a href="dm.html" class="nav-link active">⌂ Overview</a>
+        <a href="#" class="nav-link">♙ Characters & NPCs</a>
+        <a href="#" class="nav-link">▤ Sessions</a>
+        <a href="#" class="nav-link">⌖ Maps & Locations</a>
+        <a href="#" class="nav-link">⚑ Quests</a>
+        <a href="#" class="nav-link">◷ Timeline</a>
+
+        <div class="nav-label">Management</div>
+        <a href="#" class="nav-link">◈ Player Portal</a>
+        <a href="#" class="nav-link">⚙ Settings</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h2>Campaign Overview</h2>
+        <a href="index.html" class="btn btn-ghost">← Exit</a>
+      </header>
+
+      <section class="welcome">
+        <h3>Welcome, Director</h3>
+        <p>Your chronicle of the Dragon Reborn begins here.</p>
+      </section>
+
+      <section class="stats">
+        <div class="stat-card">
+          <div class="stat-label">Characters</div>
+          <div class="stat-value">0</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Sessions</div>
+          <div class="stat-value">0</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Locations</div>
+          <div class="stat-value">0</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Active Quests</div>
+          <div class="stat-value">0</div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <h3>Recent Activity</h3>
+        </div>
+
+        <div class="content-card">
+          <div class="empty-state">
+            <div class="symbol">✧</div>
+            <h4>The chronicle awaits</h4>
+            <p>Your campaign activity will appear here.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <h3>Quick Access</h3>
+        </div>
+
+        <div class="content-card">
+          <p>Campaign management tools will be available here.</p>
+        </div>
+      </section>
+    </main>
+
+  </div>
+</body>
+</html>
